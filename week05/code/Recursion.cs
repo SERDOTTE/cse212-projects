@@ -109,10 +109,10 @@ public static class Recursion
     /// </summary>
     public static decimal CountWaysToClimb(int s, Dictionary<int, decimal>? remember = null)
     {
-        // Inicializa o dicionário de memoização na primeira chamada
+        // Initializes the memoization dictionary on the first call
         remember ??= new Dictionary<int, decimal>();
         
-        // Caso base: entradas inválidas ou negativas
+        // Base case: invalid or negative inputs
         if (s < 0)
             return 0;
         
@@ -126,7 +126,7 @@ public static class Recursion
         if (s == 3)
             return 4;
 
-        // Se já calculamos o resultado para 's', reaproveita direto da memória
+        // If we have already calculated the result for 's', reuse it from memory
         if (remember.TryGetValue(s, out decimal cachedWays))
         {
             return cachedWays;
@@ -155,7 +155,7 @@ public static class Recursion
     /// </summary>
     public static void WildcardBinary(string pattern, List<string> results)
     {
-        // TODO Start Problem 4
+        
     }
 
     /// <summary>
