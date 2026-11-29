@@ -14,9 +14,19 @@ public static class Recursion
     /// </summary>
     public static int SumSquaresRecursive(int n)
     {
-        // TODO Start Problem 1
-        return 0;
+           
+        // Base case: for n less than or equal to 0, returns 0
+        if (n <= 0)
+        {
+            return 0;
+        }
+
+        // Recursive step: n^2 + sum of squares up to (n - 1)
+        return n * n + SumSquaresRecursive(n - 1);
+        
     }
+       
+    
 
     /// <summary>
     /// #############
@@ -133,11 +143,11 @@ public static class Recursion
             currPath = new List<ValueTuple<int, int>>();
         }
         
-        // currPath.Add((1,2)); // Use this syntax to add to the current path
+        currPath.Add((1,2)); // Use this syntax to add to the current path
 
         // TODO Start Problem 5
         // ADD CODE HERE
 
-        // results.Add(currPath.AsString()); // Use this to add your path to the results array keeping track of complete maze solutions when you find the solution.
+        results.Add(currPath.AsString()); // Use this to add your path to the results array keeping track of complete maze solutions when you find the solution.
     }
 }
