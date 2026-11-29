@@ -155,7 +155,23 @@ public static class Recursion
     /// </summary>
     public static void WildcardBinary(string pattern, List<string> results)
     {
-        
+       // Locate the first wildcard '*'
+        int wildcardIndex = pattern.IndexOf('*');
+
+        // Base case: no more '*' in the pattern; the binary string is ready
+        if (wildcardIndex == -1)
+        {
+            results.Add(pattern);
+            return;
+        }
+
+        // Slice the pattern before and after the found '*'
+        string prefix = pattern[..wildcardIndex];
+        string suffix = pattern[(wildcardIndex + 1)..];
+
+        // Recursive step: branch by replacing '*' with '0' and then with '1'
+        WildcardBinary($"{prefix}0{suffix}", results);
+        WildcardBinary($"{prefix}1{suffix}", results); 
     }
 
     /// <summary>

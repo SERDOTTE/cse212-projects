@@ -1,0 +1,24 @@
+Locate the next wildcard (*), create two versions of the string (one with 0 and one with 1), and repeat the process until no * characters remain.
+
+1. Finding the next wildcard (*):
+    - the `IndexOf('*')` function scans from left to right and returns the position (index) of the first * it encounters. 
+    If no * exists, it returns -1.
+
+2. The Base Case:
+    - if `wildcardIndex` is -1, it means all * characters have been replaced by either 0 or 1. The resulting string is then saved to `results`, 
+    and the current function call terminates.
+
+3. Splitting the string around the *:
+Suppose the pattern is "1*0*1" and the first * is at position 1:
+
+    - `pattern[..wildcardIndex]` captures everything before position 1—in this case: "1".
+    - `pattern[(wildcardIndex + 1)..]` captures everything after position 1—in this case: "0*1".
+    - splitting the string this way makes it easier to construct a new string by inserting a 0 or 1 exactly where the * was removed.
+
+4. The Recursive Step: branching into two paths (0 and 1):
+This is where the recursion occurs:
+
+    - The first call constructs `${prefix}0{suffix}` (in the example, "100*1") and proceeds to resolve the remainder of the string.
+    - The second call constructs `${prefix}1{suffix}` (in the example, "110*1") and also resolves the remainder.
+    - since each recursive call resolves one * at a time, every * present at the start doubles the number of possible paths 
+    (resulting in 2^k combinations, where k is the number of wildcards).
