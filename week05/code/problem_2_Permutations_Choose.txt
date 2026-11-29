@@ -1,0 +1,38 @@
+1. Base case (word.Length == size):
+
+- When `word` reaches the exact length `size`, it is saved to `results`, and the current function call terminates (`return`).
+
+
+2. Recursive step of PermutationsChoose.
+It tests each available letter for the current position in `word` and calls the function again to construct the remainder of the word.
+
+- `for (int i = 0; i < letters.Length; i++)`
+Iterates through all letters currently available in the string `letters`, from index 0 to `letters.Length - 1`.
+- each iteration of the loop selects a different letter to occupy the next position in the permutation.
+
+`char chosen = letters[i];`
+- stores the letter at index `i` of `letters` into the variable `chosen`.
+- this is the letter selected at this step to be included in the word.
+
+`string remaining = letters.Remove(i, 1);`
+- creates a new string excluding the letter that was just selected (`Remove(i, 1)` deletes 1 character starting at index `i`). 
+- this prevents the same letter from appearing twice in the same permutation. Since strings in C# are immutable, 
+the original `letters` string remains unchanged for subsequent iterations of the `for` loop.
+
+`PermutationsChoose(results, remaining, size, word + chosen);`
+Performs a recursive call with a smaller version of the problem:
+
+    - `results`: maintains the same list where the complete results will be stored.
+    - `remaining`: now contains only the remaining letters.
+    - `size`: maintains the target size for the permutation.
+    - `word + chosen`: forms a new partial word by appending `chosen` to the end of `word`.
+
+`Letters = "ABC"`, `size = 2`, `word = ""`:
+- `i = 0`: `chosen = 'A'`, `remaining = "BC"`. Calls the function with `word = "A"`. 
+Within that call, the `for` loop selects 'B' (forming "AB") and then 'C' (forming "AC").
+
+- `i = 1`: returns to the original `letters = "ABC"`, selects `chosen = 'B'`, sets `remaining = "AC"`, 
+and calls the function with `word = "B"`, 
+resulting in "BA" and "BC". - i = 2: take chosen = 'C', remaining = "AB", call with word = "C", forming "CA" and "CB".
+
+- i = 2: selects chosen = 'C', remaining = "AB", calls with word = "C", forming "CA" and "CB".
