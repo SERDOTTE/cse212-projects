@@ -109,6 +109,13 @@ public static class Recursion
     /// </summary>
     public static decimal CountWaysToClimb(int s, Dictionary<int, decimal>? remember = null)
     {
+        // Inicializa o dicionário de memoização na primeira chamada
+        remember ??= new Dictionary<int, decimal>();
+        
+        // Caso base: entradas inválidas ou negativas
+        if (s < 0)
+            return 0;
+        
         // Base Cases
         if (s == 0)
             return 0;
@@ -119,10 +126,17 @@ public static class Recursion
         if (s == 3)
             return 4;
 
-        // TODO Start Problem 3
+        // Se já calculamos o resultado para 's', reaproveita direto da memória
+        if (remember.TryGetValue(s, out decimal cachedWays))
+        {
+            return cachedWays;
+        }
 
         // Solve using recursion
-        decimal ways = CountWaysToClimb(s - 1) + CountWaysToClimb(s - 2) + CountWaysToClimb(s - 3);
+        decimal ways =  CountWaysToClimb(s - 1, remember) + 
+                        CountWaysToClimb(s - 2, remember) + 
+                        CountWaysToClimb(s - 3, remember);
+        remember[s] = ways;
         return ways;
     }
 

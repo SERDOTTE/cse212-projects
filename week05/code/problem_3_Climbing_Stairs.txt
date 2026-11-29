@@ -1,0 +1,22 @@
+When solving `CountWaysToClimb(s)` using only pure recursion, the function recalculates the same values ​​of `s` multiple times 
+(for example, when `s = 5`, the value for `s = 2` is calculated more than once). 
+As `s` increases, the number of function calls grows exponentially, causing the program to slow down.
+
+By using memoization with a dictionary called `remember`—which acts as a "notebook" to store the results of each `s` already calculated—the 
+function can simply retrieve the value from the dictionary if it is needed again, rather than performing the entire calculation from scratch.
+
+1. Initialize `remember` on the first call (`remember ??= new Dictionary<int, decimal>()`)—the "notebook."
+    - This ensures that a shared dictionary exists across all recursive calls to store the answers already found.
+
+2. Base cases (`s < 0`, `s == 0`, `s == 1`, `s == 2`, `s == 3`):
+    - These serve as stopping points with direct, predefined answers (0, 1, 2, and 4), preventing the recursion from continuing indefinitely 
+    or handling invalid/negative inputs.
+
+3. Check the cache before calculating (`remember.TryGetValue`):
+    - Before making new recursive calls, the function checks if `s` is already stored in `remember`. 
+    If it is, the value is returned immediately, saving processing time.
+
+4. Perform the recursive step and save the result:
+- The function sums the ways to reach `s` based on the three preceding steps (`s - 1`, `s - 2`, and `s - 3`), 
+passing the same `remember` dictionary along. 
+- Before returning the result (`ways`), it stores the value in the dictionary (`remember[s] = ways`) so it can be reused in the future.
