@@ -1,0 +1,20 @@
+This method determines where to place a new number within a node of a binary search tree (BST), while maintaining the rule that smaller values 
+​​go to the left and larger values ​​go to the right.
+
+1. Prevents duplicates (if (value == Data) return;):
+
+    - If the value you wish to insert is already equal to the value (Data) of the current node, the method does nothing and exits (returns). 
+    This ensures the tree does not store duplicate values.
+
+2. Smaller values ​​go to the left (if (value < Data)):
+
+    - If a left child already exists, the method calls Left.Insert(value) (recursion), allowing the process to continue down the tree until an empty spot is found.
+
+
+3. Larger values ​​go to the right (else):
+
+    - Since the value is neither equal to nor smaller than 'Data', it must be larger.
+    - If 'Right' is null, a new 'Node(value)' is created in the right position.
+    - If a right child already exists, the method calls 'Right.Insert(value)' to continue searching for the correct location further down the tree.
+
+Instead of examining the entire tree, the code simply checks whether to move to the left or the right, or whether it has reached an available space.
