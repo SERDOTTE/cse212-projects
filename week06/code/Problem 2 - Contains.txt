@@ -1,0 +1,14 @@
+The reasoning is very similar to that of problem 1, but instead of creating a new Node when the pointer is null, 
+it returns false (since the value does not exist along that path).
+
+At each Node, there are three scenarios when searching for a value:
+
+1. Found in the current node: value == Data → returns true.
+
+2. Search to the left: value < Data → if Left is null, it returns false; otherwise, it returns the result of the recursive call 
+Left.Contains(value).
+
+3. Search to the right: value > Data (the else case) → if Right is null, it returns false; 
+otherwise, it returns the result of the recursive call Right.Contains(value).
+
+The return type for the recursion is not void; Contains returns a bool.
