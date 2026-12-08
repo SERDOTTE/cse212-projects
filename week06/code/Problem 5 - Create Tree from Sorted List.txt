@@ -1,0 +1,17 @@
+We achieve this by implementing the `InsertMiddle` function using recursion and the indices `first` and `last`, without creating any new sublists:
+
+How the code works:
+1. Termination condition (`if (first > last)`):
+- When the range becomes empty (for example, when `first` exceeds `last`), the recursive call terminates and returns.
+
+2. Calculating the midpoint (`int mid = first + (last - first) / 2;`):
+- This safely finds the central index of the current range (preventing overflow in large arrays). With `first = 0` and `last = 5`, `mid` results in 2 (the value 30).
+
+3. Insertion into the tree (`bst.Insert(sortedNumbers[mid]);`):
+- The middle element is inserted first so that it serves as the root (or sub-root), which helps keep the tree balanced.
+
+4. Left half (`first` to `mid - 1`):
+- `InsertMiddle` is called recursively to insert the midpoint of the section preceding the central element.
+
+5. Right half (`mid + 1` to `last`):
+- `InsertMiddle` is called recursively to insert the midpoint of the section following the central element.
