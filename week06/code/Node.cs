@@ -57,7 +57,6 @@ public class Node
 
     public int GetHeight()
     {
-        // TODO Start Problem 4
         int leftHeight = (Left is null) ? 0 : Left.GetHeight();
         int rightHeight = (Right is null) ? 0 : Right.GetHeight();
         return 1 + Math.Max(leftHeight, rightHeight);

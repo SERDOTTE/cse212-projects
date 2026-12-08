@@ -1,0 +1,13 @@
+The code calculates the height of a node (or the entire tree) using recursion—meaning each node asks its children for their respective heights in order to determine its own.
+
+1. Height of the left subtree (leftHeight):
+- If there is no left child (Left is null), the height on that side is 0.
+- If a left child exists, it calls Left.GetHeight() to determine the height of that side.
+
+2. Height of the right subtree (rightHeight):
+- If there is no right child (Right is null), the height on that side is 0.
+- If a right child exists, it calls Right.GetHeight() to determine the height of that side.
+
+3. Final sum (return 1 + Math.Max(leftHeight, rightHeight);):
+- Math.Max(leftHeight, rightHeight) selects the greater value between the two sides.
+- It adds 1 to account for the current node itself.
